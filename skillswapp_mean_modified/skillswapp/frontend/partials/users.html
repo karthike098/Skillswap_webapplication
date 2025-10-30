@@ -1,0 +1,31 @@
+<section class="page-header">
+  <h2>Community Members</h2>
+</section>
+
+<section class="user-form">
+  <h3>Register New User</h3>
+  <form ng-submit="createUser()">
+    <input type="text" ng-model="newUser.name" placeholder="Full Name" required>
+    <input type="email" ng-model="newUser.email" placeholder="Email Address" required>
+    <input type="text" ng-model="newUser.wantedSkills" placeholder="Skills you want to learn (comma-separated)">
+    <button type="submit">Register</button>
+  </form>
+</section>
+
+<section class="users-list">
+  <div class="user-grid">
+    <div class="user-card" ng-repeat="user in users">
+      <h4>{{user.name}}</h4>
+      <p class="email">{{user.email}}</p>
+      <div class="skills" ng-if="user.skills.length > 0">
+        <h5>Offers:</h5>
+        <span class="skill-tag" ng-repeat="skill in user.skills">{{skill.title}}</span>
+      </div>
+      <div class="wanted-skills" ng-if="user.wantedSkills.length > 0">
+        <h5>Wants:</h5>
+        <span class="wanted-tag" ng-repeat="wanted in user.wantedSkills">{{wanted}}</span>
+      </div>
+      <p class="join-date">Joined: {{user.createdAt | date:'short'}}</p>
+    </div>
+  </div>
+</section>

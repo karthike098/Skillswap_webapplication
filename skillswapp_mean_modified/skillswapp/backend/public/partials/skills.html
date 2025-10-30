@@ -1,0 +1,32 @@
+<section class="page-header">
+  <h2>All Skills</h2>
+</section>
+
+<section class="skill-form">
+  <h3>Add New Skill</h3>
+  <form ng-submit="createSkill()">
+    <input type="text" ng-model="newSkill.title" placeholder="Skill Title" required>
+    <input type="text" ng-model="newSkill.description" placeholder="Description">
+    <input type="text" ng-model="newSkill.category" placeholder="Category">
+    <select ng-model="newSkill.owner" required>
+      <option value="">Select Owner</option>
+      <option ng-repeat="user in users" value="{{user._id}}">{{user.name}}</option>
+    </select>
+    <button type="submit">Add Skill</button>
+  </form>
+</section>
+
+<section class="skills-list">
+  <div class="skill-grid">
+    <div class="skill-card" ng-repeat="skill in skills">
+      <h4>{{skill.title}}</h4>
+      <p>{{skill.description}}</p>
+      <p class="category">Category: {{skill.category}}</p>
+      <p class="owner">Owner: {{skill.owner.name}}</p>
+      <p class="status" ng-class="{'available': skill.available, 'unavailable': !skill.available}">
+        {{skill.available ? 'Available' : 'Not Available'}}
+      </p>
+      <button ng-if="skill.available" ng-click="swapSkill(skill._id)">Request Swap</button>
+    </div>
+  </div>
+</section>

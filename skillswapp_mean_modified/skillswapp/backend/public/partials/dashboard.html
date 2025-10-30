@@ -1,0 +1,34 @@
+<main class="dashboard container" ng-if="profile">
+  <header class="dash-header">
+    <h2>Welcome back, {{profile.name}}</h2>
+    <p class="muted">{{profile.email}}</p>
+  </header>
+
+  <!-- Reviews removed from dashboard per design: use /reviews page instead -->
+
+  <!-- Simplified dashboard: only show wanted skills and offers list -->
+  <section class="wanted">
+    <h3>Wanted Skills</h3>
+    <div class="wanted-list" ng-if="profile.wantedSkills && profile.wantedSkills.length">
+      <ul>
+        <li ng-repeat="w in profile.wantedSkills">{{w}}</li>
+      </ul>
+    </div>
+    <div ng-if="!profile.wantedSkills || profile.wantedSkills.length === 0">No wanted skills listed.</div>
+  </section>
+
+  <section class="offers">
+    <h3>Your Skill Offers</h3>
+    <div class="offer-list">
+      <div class="offer" ng-repeat="s in profile.skills">
+        <div class="offer-left">
+          <strong>{{s.title}}</strong>
+          <div class="muted">{{s.category}}</div>
+        </div>
+        <div class="offer-right">
+          <div class="muted">{{s.available ? 'Available' : 'Not Available'}}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

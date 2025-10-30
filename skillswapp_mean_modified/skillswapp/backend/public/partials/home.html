@@ -1,0 +1,47 @@
+<section class="hero">
+  <h2>Welcome to Skill Swap</h2>
+  <p>Exchange skills with others in your community</p>
+</section>
+
+<section class="skills-preview">
+  <h3>Available Skills</h3>
+  <div class="skill-search">
+    <input type="text" ng-model="searchQuery" placeholder="Search skills you're looking for">
+    <button ng-click="loadSkills()">Search</button>
+    <div class="search-result" ng-if="skills.length === 0">No skills found for "{{searchQuery}}"</div>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card" ng-repeat="skill in skills">
+      <h4>{{skill.title}}</h4>
+      <p>{{skill.description}}</p>
+      <p class="category">Category: {{skill.category}}</p>
+      <p class="owner">Owner: {{skill.owner.name}}</p>
+      <button ng-click="swapSkill(skill._id)">Request Swap</button>
+    </div>
+  </div>
+</section>
+
+<section class="have-skill">
+  <h3>Have a Skill</h3>
+  <form ng-submit="createSkill()">
+    <input type="text" ng-model="newSkill.title" placeholder="Skill Title" required>
+    <input type="text" ng-model="newSkill.description" placeholder="Description">
+    <input type="text" ng-model="newSkill.category" placeholder="Category">
+    <!-- If user is logged in, owner will be set automatically; otherwise allow selecting an owner -->
+    <select ng-model="newSkill.owner" ng-if="!currentUser">
+      <option value="">Select Owner</option>
+      <option ng-repeat="u in users" value="{{u._id}}">{{u.name}} ({{u.email}})</option>
+    </select>
+    <button type="submit">Add Skill</button>
+  </form>
+</section>
+
+<section class="user-form">
+  <h3>Join the Community</h3>
+  <form ng-submit="createUser()">
+    <input type="text" ng-model="newUser.name" placeholder="Your Name" required>
+    <input type="email" ng-model="newUser.email" placeholder="Email" required>
+    <input type="text" ng-model="newUser.wantedSkills" placeholder="Skills you want (comma-separated)">
+    <button type="submit">Join</button>
+  </form>
+</section>

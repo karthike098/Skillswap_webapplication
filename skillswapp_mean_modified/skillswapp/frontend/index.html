@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html ng-app="skillSwapApp">
+<head>
+    <title>Skill Swap Platform</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+</head>
+<body>
+    <header class="site-header" ng-controller="HeaderController">
+        <div class="container header-inner">
+            <h1 class="brand">SkillSwap</h1>
+            <nav class="main-nav">
+                <a href="#!/">Home</a>
+                <a href="#!/reviews">Reviews</a>
+                <a href="#!/dashboard">Dashboard</a>
+                <a href="#!/login" ng-if="!currentUser">Login</a>
+                <span class="muted" ng-if="currentUser">Welcome, {{currentUser.name}}</span>
+                <a href="#" ng-if="currentUser" ng-click="logout()">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div ng-view></div>
+    </main>
+    <script src="/app.js"></script>
+    <script src="/js/services/apiService.js"></script>
+</body>
+</html>

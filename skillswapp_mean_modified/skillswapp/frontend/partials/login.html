@@ -1,0 +1,20 @@
+<section class="page-header">
+  <h2>Login / Register</h2>
+</section>
+
+<section class="auth-panel">
+  <form ng-submit="login()" class="login-form">
+    <input type="email" ng-model="loginModel.email" placeholder="Email" required>
+    <input type="password" ng-model="loginModel.password" placeholder="Password" required>
+    <div class="actions"><button class="btn primary" type="submit">Login</button></div>
+  </form>
+
+  <hr>
+
+  <form ng-submit="register()" class="register-form">
+    <input type="text" ng-model="registerModel.name" placeholder="Full name" required>
+    <input type="email" ng-model="registerModel.email" placeholder="Email" required>
+    <input type="password" ng-model="registerModel.password" placeholder="Password" required>
+    <div class="actions"><button class="btn" type="submit">Register</button></div>
+  </form>
+</section>

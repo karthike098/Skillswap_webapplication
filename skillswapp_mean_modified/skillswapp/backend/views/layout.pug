@@ -1,0 +1,18 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title SkillSwap
+    link(rel="stylesheet" href="/public/style.css")
+  body
+    header.site-header
+      .container.header-inner
+        h1.brand SkillSwap
+        nav.main-nav
+          a(href="/") Home
+          a(href="/login") Login
+          a(href="/dashboard") Dashboard
+    main.container
+      block content
+    script(src="/public/app.js")

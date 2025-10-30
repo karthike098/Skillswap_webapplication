@@ -1,0 +1,52 @@
+<section class="hero">
+  <h2>Welcome to Skill Swap</h2>
+  <p>Exchange skills with others in your community</p>
+<main class="home container">
+  <section class="intro">
+    <h2>Find someone to teach — or share your skills</h2>
+    <p class="lead">Quickly list what you can teach, or search for skills you want to learn. Contact owners and propose a friendly swap.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card have">
+      <h3>Have a Skill</h3>
+      <form ng-submit="createSkill()" class="form">
+        <label>Skill title
+          <input type="text" ng-model="newSkill.title" placeholder="e.g. Guitar basics" required>
+        </label>
+        <label>Short description
+          <input type="text" ng-model="newSkill.description" placeholder="Few words about what you teach">
+        </label>
+        <label>Category
+          <input type="text" ng-model="newSkill.category" placeholder="e.g. Music, Coding">
+        </label>
+        <div class="actions">
+          <button class="btn primary" type="submit">List Skill</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card want">
+      <h3>Want a Skill</h3>
+      <div class="search">
+        <input type="text" ng-model="searchQuery" placeholder="Search skills you want">
+        <button class="btn" ng-click="loadSkills()">Search</button>
+      </div>
+
+      <div class="results">
+        <div class="skill-item" ng-repeat="skill in skills">
+          <div class="skill-main">
+            <strong>{{skill.title}}</strong>
+            <span class="cat">{{skill.category}}</span>
+          </div>
+          <div class="skill-meta">{{skill.description}}</div>
+          <div class="skill-owner">Owner: <em>{{skill.owner.name}}</em> — <a ng-href="mailto:{{skill.owner.email}}">{{skill.owner.email}}</a></div>
+          <div class="skill-actions"><button class="btn" ng-click="swapSkill(skill._id)">Propose Swap</button></div>
+        </div>
+        <div class="no-results" ng-if="skills.length === 0">No matching skills found.</div>
+      </div>
+    </div>
+  </section>
+</main>
+  </form>
+</section>

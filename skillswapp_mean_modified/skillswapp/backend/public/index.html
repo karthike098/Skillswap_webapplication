@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html ng-app="skillSwapApp">
+<head>
+    <title>Skill Swap Platform</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+</head>
+<body ng-controller="HeaderController">
+    <header>
+        <h1>Skill Swap Platform</h1>
+        <nav>
+            <a href="#!/">Home</a>
+            <a href="#!/skills">Skills</a>
+            <a href="#!/users">Users</a>
+            <a href="#!/login" ng-if="!currentUser">Login</a>
+            <a href="#" ng-if="currentUser" ng-click="logout()">Logout</a>
+            <a href="#!/dashboard">Dashboard</a>
+            <a href="#!/admin">Admin</a>
+            </nav>
+            <nav>
+                <div class="login-split">
+                        <a class="login-main" href="#!/login">Login</a>
+                        <div class="login-dropdown">
+                            <a href="#!/login?role=user">Login as User</a>
+                            <!-- Removed Admin login link -->
+                        </div>
+                    </div>
+        </nav>
+    </header>
+    <main>
+        <div ng-view></div>
+    </main>
+    <script src="/app.js"></script>
+    <script src="/js/services/apiService.js"></script>
+</body>
+</html>

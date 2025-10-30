@@ -1,0 +1,35 @@
+<section class="page-header">
+  <h2>Reviews</h2>
+</section>
+
+<section class="reviews-panel container">
+  <div class="reviews-grid">
+    <div class="submit-card card">
+      <h3>Share your feedback</h3>
+      <div class="rating-row">
+        <label>Rating</label>
+        <div class="stars">
+          <label ng-repeat="n in [5,4,3,2,1]" class="star"> 
+            <input type="radio" ng-model="newReview.rating" ng-value="n"> 
+            <span>{{n}}★</span>
+          </label>
+        </div>
+      </div>
+      <textarea ng-model="newReview.text" placeholder="What did you like or what can be improved?" rows="5"></textarea>
+      <div class="actions"><button class="btn primary" ng-click="submit()">Submit review</button></div>
+    </div>
+
+    <div class="reviews-list card">
+      <h3>Community Reviews <small class="muted">(Average: {{average | number:1}})</small></h3>
+      <div class="review-item" ng-repeat="r in reviews">
+        <div class="review-head">
+          <strong>{{r.name || 'User'}}</strong>
+          <span class="muted">{{r.rating}}/5</span>
+        </div>
+        <p class="review-body">{{r.text}}</p>
+        <small class="muted">{{r.createdAt | date:'short'}}</small>
+      </div>
+      <div ng-if="!reviews || reviews.length===0" class="muted">Be the first to leave a review!</div>
+    </div>
+  </div>
+</section>

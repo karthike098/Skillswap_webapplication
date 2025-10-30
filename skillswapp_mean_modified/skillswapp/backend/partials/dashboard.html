@@ -1,0 +1,17 @@
+<section class="page-header">
+  <h2>Your Dashboard</h2>
+</section>
+
+<section class="profile" ng-if="profile">
+  <h3>{{profile.name}}</h3>
+  <p>{{profile.email}}</p>
+  <p>Wants: <span ng-repeat="w in profile.wantedSkills">{{w}}{{$last ? '' : ', '}}</span></p>
+  <h4>Your Offers</h4>
+  <div class="skill-grid">
+    <div class="skill-card" ng-repeat="skill in profile.skills">
+      <h4>{{skill.title}}</h4>
+      <p>{{skill.description}}</p>
+      <p class="status">{{skill.available ? 'Available' : 'Not Available'}}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+<section class="page-header">
+  <h2>Admin Console</h2>
+</section>
+
+<section class="swap-requests">
+  <h3>Pending Swap Requests</h3>
+  <div ng-if="swapRequests.length === 0">No pending requests</div>
+  <ul>
+    <li ng-repeat="r in swapRequests">
+      Request #{{r.id}}: <strong>{{r.skillTitle}}</strong> by {{r.owner.name}} (owner: {{r.owner.email}}) — requester id: {{r.requester}} — status: {{r.status}}
+    </li>
+  </ul>
+</section>

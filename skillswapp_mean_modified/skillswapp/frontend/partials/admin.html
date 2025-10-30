@@ -1,0 +1,50 @@
+<section class="page-header">
+  <h2>Admin Console</h2>
+</section>
+<section class="admin-grid container">
+  <div class="admin-cards">
+    <div class="card">
+      <div class="stat-title">Total Users</div>
+      <div class="stat-value">{{summary.totalUsers || 0}}</div>
+    </div>
+    <div class="card">
+      <div class="stat-title">Total Reviews</div>
+      <div class="stat-value">{{summary.totalReviews || 0}}</div>
+    </div>
+    <div class="card">
+      <div class="stat-title">Pending Swaps</div>
+      <div class="stat-value">{{summary.pendingSwaps || 0}}</div>
+    </div>
+  </div>
+
+  <div class="admin-main">
+    <section class="card user-overview">
+      <h3>Users</h3>
+      <div class="muted">List of users and their skills</div>
+      <ul>
+        <li ng-repeat="u in users">
+          <strong>{{u.name}}</strong> — {{u.email}} <span class="muted">({{u.role}})</span>
+          <div class="small">Skills: <span ng-repeat="s in u.skills">{{s.title}}{{$last ? '' : ', '}}</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card admin-actions">
+      <h3>Admin Management</h3>
+      <form ng-submit="createAdmin()">
+        <input type="text" ng-model="newAdmin.name" placeholder="Full name" required>
+        <input type="email" ng-model="newAdmin.email" placeholder="Email" required>
+        <input type="password" ng-model="newAdmin.password" placeholder="Password" required>
+        <div class="actions"><button class="btn primary" type="submit">Create Admin</button></div>
+      </form>
+      <div class="muted">Admins can only be created by existing admins.</div>
+    </section>
+
+    <section class="card activity-log">
+      <h3>Recent Activity</h3>
+      <ul>
+        <li ng-repeat="a in audit.items">{{a.eventType}} — <strong>{{a.user?.name || 'System'}}</strong> <span class="muted">{{a.timestamp | date:'short'}}</span></li>
+      </ul>
+    </section>
+  </div>
+</section>
